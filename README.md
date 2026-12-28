@@ -114,13 +114,15 @@ L'application utilise cinq modèles Mongoose distincts :
 
 ### Relations entre les modèles
 
-- Utilisateur – Patient : One-to-One.
-- Patient – Medecin : Many-to-Many.
-- Patient – RendezVous : One-to-Many.
-- Medecin – RendezVous : One-to-Many.
-- RendezVous – Consultation : One-to-One.
+L'application repose sur les relations suivantes :
 
-Les relations entre documents sont gérées à l'aide de références ObjectId et de la méthode `populate()` de Mongoose.
+- **Utilisateur – Patient (One-to-One)** : chaque patient est associé à un compte utilisateur unique.
+- **Patient – Medecin (Many-to-Many)** : un patient peut être suivi par plusieurs médecins et un médecin peut suivre plusieurs patients.
+- **Patient – RendezVous (One-to-Many)** : un patient peut avoir plusieurs rendez-vous.
+- **Medecin – RendezVous (One-to-Many)** : un médecin peut gérer plusieurs rendez-vous.
+- **RendezVous – Consultation (One-to-One)** : chaque consultation est associée à un rendez-vous unique.
+
+Les relations entre documents sont gérées à l'aide de références ObjectId et de la propriété `ref` de Mongoose. La méthode `populate()` est utilisée dans les contrôleurs pour récupérer les documents associés.
 
 ## 7. Installation et lancement local
 
