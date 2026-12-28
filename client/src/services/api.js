@@ -2,7 +2,7 @@
 import axios from 'axios';
 
 const api = axios.create({
-    baseURL: 'http://localhost:5000/api',
+    baseURL: import.meta.env.VITE_API_URL,
     headers: {
         'Content-Type': 'application/json'
     }
@@ -24,14 +24,11 @@ api.interceptors.request.use(
 
 // Intercepteur de réponse : gérer les erreurs d'authentification
 api.interceptors.response.use(
-    (response) => {
-        return response;
-    },
+    (response) => response,
     (error) => {
         const status = error.response?.status;
         const url = error.config?.url || '';
 
-        // Ne pas déconnecter l'utilisateur si le login échoue
         const isLoginRequest = url.includes('/auth/login');
 
         if (status === 401 && !isLoginRequest) {
